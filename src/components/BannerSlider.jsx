@@ -93,7 +93,7 @@ const BannerSlider = ({ movies, onItemClick }) => {
                     className="btn btn-primary"
                   >
                     <PlayIcon size={18} />
-                    Play Now
+                    Play
                   </a>
                   <button
                     type="button"
@@ -101,7 +101,7 @@ const BannerSlider = ({ movies, onItemClick }) => {
                     onClick={() => onItemClick(currentMovie)}
                   >
                     <InfoIcon size={18} />
-                    More Info
+                    More
                   </button>
                   <button
                     type="button"
@@ -117,7 +117,7 @@ const BannerSlider = ({ movies, onItemClick }) => {
                     ) : (
                       <>
                         <BookmarkIcon size={18} />
-                        Add to Library
+                        Save
                       </>
                     )}
                   </button>
