@@ -188,3 +188,6 @@ yarn.lock
 
 # Context
 context/
+
+# Git worktrees
+.worktrees/

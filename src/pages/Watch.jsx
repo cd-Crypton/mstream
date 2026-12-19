@@ -48,7 +48,7 @@ const Watch = () => {
       defaultSandbox: true,
       getUrl: (s, e) =>
         `https://zoryva.me/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
-    },,
+    },
     {
       name: "Server 5",
       defaultSandbox: true,
@@ -84,7 +84,7 @@ const Watch = () => {
       defaultSandbox: false,
       getUrl: (s, e) =>
         `https://vidcore.io/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
-    }
+    },
   ];
 
   const [currentServer, setCurrentServer] = useState(() => {
@@ -418,7 +418,9 @@ const Watch = () => {
                   {servers.map((server, index) => (
                     <option key={server.name} value={index}>
                       {server.name}{" "}
-                      {server.defaultSandbox ? "🛡️ (Sandbox)" : "⚠️ (No Sandbox)"}
+                      {server.defaultSandbox
+                        ? "🛡️ (Sandbox)"
+                        : "⚠️ (No Sandbox)"}
                     </option>
                   ))}
                 </select>
