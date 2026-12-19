@@ -130,7 +130,9 @@ export const clearApiCache = (key) => {
     memoryCache.delete(key);
     try {
       sessionStorage.removeItem(`${SESSION_PREFIX}${key}`);
-    } catch (e) {}
+    } catch {
+      // sessionStorage unavailable
+    }
   } else {
     memoryCache.clear();
     try {
@@ -142,7 +144,9 @@ export const clearApiCache = (key) => {
         }
       }
       keysToRemove.forEach((k) => sessionStorage.removeItem(k));
-    } catch (e) {}
+    } catch {
+      // sessionStorage unavailable
+    }
   }
 };
 

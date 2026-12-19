@@ -48,7 +48,7 @@ const Watch = () => {
       defaultSandbox: true,
       getUrl: (s, e) =>
         `https://zoryva.me/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
-    },,
+    },
     {
       name: "Server 5",
       defaultSandbox: true,

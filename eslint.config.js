@@ -3,8 +3,12 @@ import eslintJs from "@eslint/js";
 import eslintReact from "@eslint-react/eslint-plugin";
 import { defineConfig } from "eslint/config";
 
-export default defineConfig({
-  files: ["**/*.{js,jsx}"],
+export default defineConfig([
+  {
+    ignores: ["dist/**", "node_modules/**"],
+  },
+  {
+    files: ["**/*.{js,jsx}"],
 
   extends: [
     eslintJs.configs.recommended,
@@ -32,4 +36,5 @@ export default defineConfig({
     "no-unused-vars": "warn",
     "no-undef": "warn",
   },
-});
+  },
+]);

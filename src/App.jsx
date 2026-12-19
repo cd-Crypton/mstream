@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import OfflineBanner from "./components/OfflineBanner";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import TVShows from "./pages/TVShows";
@@ -65,6 +66,7 @@ function App() {
           onItemClick={handleItemClick}
           isSearching={isSearching}
         />
+        <OfflineBanner />
 
         <main>
           <Routes>
