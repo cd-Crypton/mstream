@@ -27,8 +27,7 @@ const PARTNERS = [
     href: "https://aidrama.mstream.site/",
     title: "AI Drama",
     subtitle: "Unlimited AI Drama & Reels",
-    description:
-      "Want to stream unlimited AI Drama & Reels?",
+    description: "Want to stream unlimited AI Drama & Reels?",
     cta: "Watch AI Drama",
     linkTitle: "Watch AI Drama and Reels Online",
     ctaTitle: "Stream AI Drama and Reels Online",
@@ -38,8 +37,7 @@ const PARTNERS = [
     href: "https://panelrift.eu.cc/",
     title: "PanelRift",
     subtitle: "Free Manhwa & Manga Reader",
-    description:
-      "Read thousands of free Manhwa chapters with daily updates.",
+    description: "Read thousands of free Manhwa chapters with daily updates.",
     cta: "Read Manhwa Online",
     linkTitle: "Read Free Manhwa, Manga, and Webtoons Online at PanelRift",
     ctaTitle: "Read Free Manhwa and Manga Online on PanelRift",
@@ -70,7 +68,11 @@ const Footer = () => {
         <div className="footer-grid">
           {/* Brand Column */}
           <div className="footer-col footer-col-brand">
-            <Link to="/" className="footer-brand-title" aria-label="MStream Home">
+            <Link
+              to="/"
+              className="footer-brand-title"
+              aria-label="MStream Home"
+            >
               <span className="brand-accent">M</span>STREAM
             </Link>
 
@@ -111,7 +113,8 @@ const Footer = () => {
                       className="footer-external-link"
                       title={l.title}
                     >
-                      {l.label} <ExternalLinkIcon size={12} aria-hidden="true" />
+                      {l.label}{" "}
+                      <ExternalLinkIcon size={12} aria-hidden="true" />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
@@ -134,7 +137,6 @@ const Footer = () => {
             {PARTNERS.map((p) => (
               <article key={p.id} className="footer-partner-card">
                 <div className="partner-card-header">
-
                   <div>
                     <a
                       href={p.href}
@@ -175,8 +177,8 @@ const Footer = () => {
         {/* Footer Bottom Strip */}
         <div className="footer-bottom">
           <p className="footer-copy">
-            &copy; {currentYear} MSTREAM. Curated for cinema &amp;
-            entertainment enthusiasts.
+            &copy; {currentYear} MSTREAM. Curated for cinema &amp; entertainment
+            enthusiasts.
           </p>
 
           <div className="footer-bottom-links">

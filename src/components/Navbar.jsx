@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLibrary } from "../context/LibraryContext";
+import { usePWAInstall } from "../hooks/usePWAInstall";
 import {
   SearchIcon,
   CloseIcon,
@@ -9,6 +10,7 @@ import {
   FlameIcon,
   StarIcon,
   BookmarkIcon,
+  DownloadIcon,
 } from "./Icons";
 
 const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
@@ -16,8 +18,10 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showIOSHint, setShowIOSHint] = useState(false);
   const searchTimeoutRef = useRef(null);
   const { libraryCount } = useLibrary();
+  const { canInstall, hasNativePrompt, isIOS, promptInstall } = usePWAInstall();
   const location = useLocation();
 
   useEffect(() => {
@@ -103,6 +107,16 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
     }
     setSearchQuery("");
     setIsSearchFocused(false);
+  };
+
+  const handleInstallClick = async () => {
+    if (hasNativePrompt) {
+      await promptInstall();
+      closeMenu();
+    } else if (isIOS) {
+      setShowIOSHint((prev) => !prev);
+      closeMenu();
+    }
   };
 
   const isCurrent = (path) => {
@@ -260,6 +274,38 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
           </div>
         </div>
 
+        {canInstall && (
+          <div className="pwa-install-wrapper">
+            <button
+              type="button"
+              className="pwa-install-btn"
+              onClick={handleInstallClick}
+              aria-label="Install MSTREAM app"
+              title="Install MSTREAM app"
+            >
+              <DownloadIcon size={16} />
+              <span className="pwa-install-label">Install</span>
+            </button>
+
+            {showIOSHint && isIOS && (
+              <div className="pwa-ios-hint" role="status">
+                <p>
+                  Tap <strong>Share</strong> then{" "}
+                  <strong>Add to Home Screen</strong> to install MSTREAM.
+                </p>
+                <button
+                  type="button"
+                  className="pwa-ios-hint-close"
+                  onClick={() => setShowIOSHint(false)}
+                  aria-label="Dismiss install instructions"
+                >
+                  <CloseIcon size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         <button
           className={`menu-toggle ${isMenuOpen ? "open" : ""}`}
           onClick={toggleMenu}
@@ -325,6 +371,16 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
                 <span className="nav-badge">{libraryCount}</span>
               )}
             </Link>
+            {canInstall && (
+              <button
+                type="button"
+                className="nav-link pwa-install-menu-btn"
+                onClick={handleInstallClick}
+              >
+                <DownloadIcon size={18} />
+                Install App
+              </button>
+            )}
           </div>
         </div>
 

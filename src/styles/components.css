@@ -309,6 +309,112 @@
   font-size: 0.9rem;
 }
 
+/* PWA Install Button near Search */
+.pwa-install-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-brand);
+  background: rgba(229, 9, 20, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.pwa-install-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-hover);
+  box-shadow: 0 0 18px var(--brand-glow);
+  transform: translateY(-1px);
+}
+
+.pwa-install-btn:active {
+  transform: scale(0.97);
+}
+
+.pwa-install-menu-btn {
+  width: 100%;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid var(--border-brand);
+  color: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.pwa-install-menu-btn:hover {
+  background: var(--brand-primary);
+}
+
+.pwa-ios-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass-heavy);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  z-index: 1060;
+}
+
+.pwa-ios-hint-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pwa-ios-hint-close:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .pwa-install-wrapper {
+    margin-right: 6px;
+  }
+
+  .pwa-install-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .pwa-install-label {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    3. MOBILE MENU & DRAWER
    -------------------------------------------------------------------------- */
@@ -1068,7 +1174,7 @@
 }
 
 .partner-icon-wrapper {
-  width: 30px; 
+  width: 30px;
   height: 30px;
   border-radius: var(--radius-sm);
   background: rgba(229, 9, 20, 0.15);
@@ -1099,12 +1205,12 @@
   font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 500;
-  margin-top: 1px; 
+  margin-top: 1px;
 }
 
 footer-partner-desc {
   font-size: 0.78rem;
-  line-height: 1.45; 
+  line-height: 1.45;
   color: var(--text-secondary);
   margin: 0;
   display: -webkit-box;
