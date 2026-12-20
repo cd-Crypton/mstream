@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import MovieRow from "../components/MovieRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import { ChevronLeftIcon, ChevronRightIcon } from "../components/Icons";
 
 const TopRated = () => {
@@ -15,6 +16,20 @@ const TopRated = () => {
 
   const mediaType = searchParams.get("type") === "tv" ? "tv" : "movie";
   const page = Math.max(1, parseInt(searchParams.get("page"), 10) || 1);
+
+  useSEO({
+    title:
+      mediaType === "tv"
+        ? "Top Rated Free TV Series Online — Best TV Series Stream | MStream"
+        : "Top Rated Free Movies Online — Best Movie Stream | MStream",
+    description:
+      mediaType === "tv"
+        ? "Watch the highest-rated free TV series and acclaimed shows of all time online in HD on MStream."
+        : "Watch the highest-rated free movies and acclaimed cinema of all time online in HD on MStream.",
+    keywords:
+      "top rated movies, top rated TV series, free movies, free TV series, movie stream, TV series stream, MStream",
+    canonicalPath: mediaType === "tv" ? "/top-rated?type=tv" : "/top-rated",
+  });
 
   const {
     movieGenres,

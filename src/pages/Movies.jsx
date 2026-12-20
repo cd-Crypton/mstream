@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import MovieRow from "../components/MovieRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import {
   CloseIcon,
   ChevronLeftIcon,
@@ -10,6 +11,15 @@ import {
 } from "../components/Icons";
 
 const Movies = () => {
+  useSEO({
+    title: "Watch Free Movies Online — HD Movie Stream Catalog | MStream",
+    description:
+      "Browse and watch free movies online in HD on MStream. Filter our free movie stream catalog by genre, release year, and rating with zero signup.",
+    keywords:
+      "free movies, watch free movies online, movie stream, free streaming movie websites, HD movies online, MStream movies",
+    canonicalPath: "/movies",
+  });
+
   const [movies, setMovies] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

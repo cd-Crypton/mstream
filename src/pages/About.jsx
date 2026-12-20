@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useSEO } from "../hooks/useSEO";
 import {
   FlameIcon,
   SearchIcon,
@@ -10,6 +11,13 @@ import {
 } from "../components/Icons";
 
 const About = () => {
+  useSEO({
+    title: "About MStream — Free Streaming Movie & TV Series Platform",
+    description:
+      "Learn about MStream, an open-source, account-free streaming movie website for discovering and watching free movies, free TV series, and anime in HD.",
+    canonicalPath: "/about",
+  });
+
   return (
     <div className="static-page">
       <div className="static-container">

@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
+import { useSEO } from "../hooks/useSEO";
 import { WarningIcon } from "../components/Icons";
 
 const Disclaimer = () => {
+  useSEO({
+    title: "Legal Disclaimer | MStream",
+    description:
+      "Legal disclaimer and content notice for MStream. MStream does not host any media files on its servers.",
+    canonicalPath: "/disclaimer",
+  });
+
   return (
     <div className="static-page">
       <div className="static-container">

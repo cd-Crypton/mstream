@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import MovieRow from "../components/MovieRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import {
   CloseIcon,
   ChevronLeftIcon,
@@ -10,6 +11,15 @@ import {
 } from "../components/Icons";
 
 const Popular = () => {
+  useSEO({
+    title: "Popular Free Movies & Trending Movie Streams | MStream",
+    description:
+      "Discover the most popular free movies streaming right now on MStream. Watch trending HD movie streams online with no registration.",
+    keywords:
+      "popular free movies, trending movie stream, free streaming movie websites, watch movies online free, MStream popular",
+    canonicalPath: "/popular",
+  });
+
   const [movies, setMovies] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

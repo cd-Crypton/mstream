@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useLibrary } from "../context/LibraryContext";
+import { useSEO } from "../hooks/useSEO";
 import MovieCard from "../components/MovieCard";
 import Modal from "../components/Modal";
 import {
@@ -14,6 +15,13 @@ import {
 import "./Library.css";
 
 const Library = () => {
+  useSEO({
+    title: "My Library — Saved Free Movies & TV Series | MStream",
+    description:
+      "Access your personal saved watchlist of free movies, free TV series, and anime on MStream — stored privately on your device with no account needed.",
+    canonicalPath: "/library",
+  });
+
   const { library, clearLibrary, removeFromLibrary } = useLibrary();
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");

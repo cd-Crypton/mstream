@@ -3,9 +3,19 @@ import { useSearchParams } from "react-router-dom";
 import MovieRow from "../components/MovieRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import { ChevronLeftIcon, ChevronRightIcon } from "../components/Icons";
 
 const Upcoming = () => {
+  useSEO({
+    title: "Upcoming Movies & New Releases — Free Movie Stream | MStream",
+    description:
+      "Explore upcoming movies and new theatrical releases coming soon to MStream. Track release dates and stream free movies online.",
+    keywords:
+      "upcoming movies, new movie releases, free movies, movie stream, free streaming movie websites, MStream upcoming",
+    canonicalPath: "/upcoming",
+  });
+
   const [searchParams, setSearchParams] = useSearchParams();
   const [movies, setMovies] = useState([]);
   const [totalPages, setTotalPages] = useState(1);

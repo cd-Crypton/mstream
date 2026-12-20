@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useTMDB } from "../hooks/useTMDB";
+import { useTMDB, BACKDROP_URL, POSTER_URL } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import { useLibrary } from "../context/LibraryContext";
 import {
   ArrowLeftIcon,
@@ -126,6 +127,48 @@ const Watch = () => {
   const [loading, setLoading] = useState(true);
 
   const { fetchMovieRecommendations, fetchTVRecommendations } = useTMDB();
+
+  const mediaTitle = contentInfo?.title || contentInfo?.name;
+  const mediaYear = (
+    contentInfo?.release_date ||
+    contentInfo?.first_air_date ||
+    ""
+  ).substring(0, 4);
+  const mediaImage = contentInfo?.backdrop_path
+    ? `${BACKDROP_URL}${contentInfo.backdrop_path}`
+    : contentInfo?.poster_path
+      ? `${POSTER_URL}${contentInfo.poster_path}`
+      : undefined;
+
+  const watchStructuredData = useMemo(() => {
+    if (!mediaTitle || !type || !id) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": type === "tv" ? "TVSeries" : "Movie",
+      name: mediaTitle,
+      description: contentInfo?.overview || undefined,
+      image: mediaImage,
+      datePublished:
+        contentInfo?.release_date || contentInfo?.first_air_date || undefined,
+      url: `https://mstream.site/watch?type=${type}&id=${id}`,
+    };
+  }, [mediaTitle, type, id, contentInfo, mediaImage]);
+
+  useSEO({
+    title: mediaTitle
+      ? `Watch ${mediaTitle}${mediaYear ? ` (${mediaYear})` : ""} Free Online | MStream`
+      : "Watch Free Movies & TV Series Online | MStream",
+    description: contentInfo?.overview
+      ? `Stream ${mediaTitle} free online in HD on MStream. ${contentInfo.overview.slice(0, 150)}`
+      : "Watch free movies and free TV series online in HD on MStream with multi-server playback.",
+    keywords: mediaTitle
+      ? `${mediaTitle}, watch ${mediaTitle} free online, ${mediaTitle} stream, free movies, free TV series, movie stream, TV series stream, MStream`
+      : undefined,
+    canonicalPath: type && id ? `/watch?type=${type}&id=${id}` : "/watch",
+    image: mediaImage,
+    type: type === "tv" ? "video.tv_show" : "video.movie",
+    structuredData: watchStructuredData,
+  });
 
   const handleServerChange = (index) => {
     setCurrentServer(index);
