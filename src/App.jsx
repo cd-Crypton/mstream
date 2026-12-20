@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import OfflineBanner from "./components/OfflineBanner";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import TVShows from "./pages/TVShows";
 import Popular from "./pages/Popular";
+import Upcoming from "./pages/Upcoming";
+import TopRated from "./pages/TopRated";
 import Watch from "./pages/Watch";
 import About from "./pages/About";
 import Disclaimer from "./pages/Disclaimer";
@@ -19,6 +21,11 @@ function App() {
   const [isSearching, setIsSearching] = useState(false);
   const { searchTMDB } = useTMDB();
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, search]);
 
   useEffect(() => {
     // Gracefully dismiss initial splash screen as soon as React mounts the application
@@ -74,6 +81,8 @@ function App() {
             <Route path="/movies" element={<Movies />} />
             <Route path="/tv-shows" element={<TVShows />} />
             <Route path="/popular" element={<Popular />} />
+            <Route path="/upcoming" element={<Upcoming />} />
+            <Route path="/top-rated" element={<TopRated />} />
             <Route path="/library" element={<Library />} />
             <Route path="/watch" element={<Watch />} />
             <Route path="/about" element={<About />} />

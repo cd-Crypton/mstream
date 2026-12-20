@@ -208,6 +208,8 @@ export default defineConfig(({ mode }) => {
           '/movies?sort_by=popularity.desc&include_adult=false&include_video=false&language=en-US&page=1',
           '/tv-shows?sort_by=popularity.desc&include_adult=false&include_null_first_air_dates=false&language=en-US&page=1',
           '/popular?include_adult=false&include_video=false&language=en-US&page=1',
+          '/upcoming',
+          '/top-rated',
           '/watch?type=movie&id=1523145',
           '/watch?type=movie&id=1197137',
           '/watch?type=movie&id=1114967',

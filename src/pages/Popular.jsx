@@ -32,7 +32,7 @@ const Popular = () => {
       : undefined,
   });
 
-  const { movieGenres, fetchCredits } = useTMDB();
+  const { movieGenres, fetchPopularMovies, fetchCredits } = useTMDB();
 
   useEffect(() => {
     fetchMovies();
@@ -50,32 +50,11 @@ const Popular = () => {
     setSearchParams(params);
   }, [filters, setSearchParams]);
 
-  const buildUrl = (endpoint, params = {}) => {
-    const url = new URL(`/api${endpoint}`, window.location.origin);
-    Object.keys(params).forEach((key) => {
-      if (params[key] !== undefined && params[key] !== null) {
-        url.searchParams.append(key, params[key]);
-      }
-    });
-    return url.toString();
-  };
-
   const fetchMovies = async () => {
     try {
       setLoading(true);
-      const url = buildUrl("/movie/popular", filters);
-
-      const res = await fetch(url);
-
-      if (!res.ok) {
-        const errorText = await res.text();
-        throw new Error(
-          `HTTP error! status: ${res.status}, response: ${errorText}`,
-        );
-      }
-
-      const data = await res.json();
-      setMovies(data.results || []);
+      const { results } = await fetchPopularMovies(filters);
+      setMovies(results || []);
     } catch (error) {
       console.error("Failed to fetch popular movies:", error);
     } finally {
