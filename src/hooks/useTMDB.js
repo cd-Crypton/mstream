@@ -2,8 +2,8 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { cachedFetch, CACHE_TTL, clearApiCache } from "../services/apiCache";
 import { rateLimiter } from "../services/rateLimiter";
 
-const POSTER_URL = "https://image.tmdb.org/t/p/w500";
-const BACKDROP_URL = "https://image.tmdb.org/t/p/w1280";
+export const POSTER_URL = "https://image.tmdb.org/t/p/w500";
+export const BACKDROP_URL = "https://image.tmdb.org/t/p/w1280";
 
 export const useTMDB = () => {
   const [movieGenres, setMovieGenres] = useState(new Map());
@@ -115,20 +115,206 @@ export const useTMDB = () => {
     [buildUrl, safeFetch],
   );
 
-  const fetchTrendingAnime = useCallback(async () => {
-    try {
-      const url = buildUrl("/discover/tv", {
-        with_genres: 16,
-        with_keywords: 210024,
-        sort_by: "popularity.desc",
-      });
-      const data = await safeFetch(url, CACHE_TTL.MEDIUM);
-      return data.results || [];
-    } catch (error) {
-      console.error("Failed to fetch anime:", error);
-      throw error;
-    }
-  }, [buildUrl, safeFetch]);
+  const fetchTrendingAnime = useCallback(
+    async (timeWindow = "week") => {
+      try {
+        const [trendingPage1, trendingPage2, discoverFallback] =
+          await Promise.all([
+            safeFetch(
+              buildUrl(`/trending/tv/${timeWindow}`, { page: 1 }),
+              CACHE_TTL.MEDIUM,
+            ),
+            safeFetch(
+              buildUrl(`/trending/tv/${timeWindow}`, { page: 2 }),
+              CACHE_TTL.MEDIUM,
+            ),
+            safeFetch(
+              buildUrl("/discover/tv", {
+                with_genres: 16,
+                with_original_language: "ja",
+                sort_by:
+                  timeWindow === "day"
+                    ? "popularity.desc"
+                    : "vote_average.desc",
+                "vote_count.gte": timeWindow === "day" ? 50 : 500,
+              }),
+              CACHE_TTL.MEDIUM,
+            ),
+          ]);
+
+        const isAnime = (item) =>
+          Array.isArray(item.genre_ids) &&
+          item.genre_ids.includes(16) &&
+          (item.original_language === "ja" ||
+            item.origin_country?.includes("JP"));
+
+        const seen = new Set();
+        const combined = [];
+
+        for (const item of [
+          ...(trendingPage1.results || []).filter(isAnime),
+          ...(trendingPage2.results || []).filter(isAnime),
+          ...(discoverFallback.results || []),
+        ]) {
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            combined.push({ ...item, media_type: "tv" });
+          }
+          if (combined.length >= 20) break;
+        }
+
+        return combined;
+      } catch (error) {
+        console.error("Failed to fetch anime:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchUpcomingMovies = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/movie/upcoming", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.MEDIUM);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "movie",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch upcoming movies:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchTopRatedMovies = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/movie/top_rated", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.LONG);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "movie",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch top rated movies:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchTopRatedTV = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/tv/top_rated", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.LONG);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "tv",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch top rated TV:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchAiringTodayTV = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/tv/airing_today", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.MEDIUM);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "tv",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch airing today TV:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchOnTheAirTV = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/tv/on_the_air", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.MEDIUM);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "tv",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch on the air TV:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchPopularMovies = useCallback(
+    async (params = {}) => {
+      try {
+        const url = buildUrl("/movie/popular", {
+          language: "en-US",
+          page: 1,
+          ...params,
+        });
+        const data = await safeFetch(url, CACHE_TTL.MEDIUM);
+        return {
+          results: (data.results || []).map((item) => ({
+            ...item,
+            media_type: "movie",
+          })),
+          totalPages: Math.min(data.total_pages || 1, 500),
+        };
+      } catch (error) {
+        console.error("Failed to fetch popular movies:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
 
   const searchTMDB = useCallback(
     async (query) => {
@@ -300,6 +486,12 @@ export const useTMDB = () => {
     fetchNowPlaying,
     fetchTrending,
     fetchTrendingAnime,
+    fetchUpcomingMovies,
+    fetchTopRatedMovies,
+    fetchTopRatedTV,
+    fetchAiringTodayTV,
+    fetchOnTheAirTV,
+    fetchPopularMovies,
     searchTMDB,
     fetchCredits,
     fetchSeasonEpisodes,

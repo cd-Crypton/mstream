@@ -11,6 +11,8 @@ import {
   StarIcon,
   BookmarkIcon,
   DownloadIcon,
+  ChevronDownIcon,
+  CalendarIcon,
 } from "./Icons";
 
 const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
@@ -18,8 +20,10 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDiscoverOpen, setIsDiscoverOpen] = useState(false);
   const [showIOSHint, setShowIOSHint] = useState(false);
   const searchTimeoutRef = useRef(null);
+  const discoverRef = useRef(null);
   const { libraryCount } = useLibrary();
   const { canInstall, hasNativePrompt, isIOS, promptInstall } = usePWAInstall();
   const location = useLocation();
@@ -33,10 +37,35 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close mobile menu and Discover dropdown on route change
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsDiscoverOpen(false);
   }, [location.pathname]);
+
+  // Close Discover dropdown on outside click or Escape
+  useEffect(() => {
+    if (!isDiscoverOpen) return;
+
+    const handleClickOutside = (e) => {
+      if (discoverRef.current && !discoverRef.current.contains(e.target)) {
+        setIsDiscoverOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsDiscoverOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isDiscoverOpen]);
 
   // Clean up timer on unmount
   useEffect(() => {
@@ -152,12 +181,59 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
           >
             Movies
           </Link>
-          <Link
-            to="/popular"
-            className={`nav-link ${isCurrent("/popular") ? "active" : ""}`}
-          >
-            Popular
-          </Link>
+          <div className="nav-dropdown" ref={discoverRef}>
+            <button
+              type="button"
+              className={`nav-link nav-dropdown-trigger ${
+                isCurrent("/popular") ||
+                isCurrent("/upcoming") ||
+                isCurrent("/top-rated")
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() => setIsDiscoverOpen((prev) => !prev)}
+              aria-expanded={isDiscoverOpen}
+              aria-haspopup="menu"
+            >
+              Discover
+              <ChevronDownIcon
+                size={15}
+                className={`nav-dropdown-chevron ${isDiscoverOpen ? "open" : ""}`}
+              />
+            </button>
+
+            {isDiscoverOpen && (
+              <div className="nav-dropdown-menu" role="menu">
+                <Link
+                  to="/popular"
+                  role="menuitem"
+                  className={`nav-dropdown-item ${isCurrent("/popular") ? "active" : ""}`}
+                  onClick={() => setIsDiscoverOpen(false)}
+                >
+                  <FlameIcon size={16} fill="currentColor" />
+                  <span>Popular</span>
+                </Link>
+                <Link
+                  to="/upcoming"
+                  role="menuitem"
+                  className={`nav-dropdown-item ${isCurrent("/upcoming") ? "active" : ""}`}
+                  onClick={() => setIsDiscoverOpen(false)}
+                >
+                  <CalendarIcon size={16} />
+                  <span>Upcoming</span>
+                </Link>
+                <Link
+                  to="/top-rated"
+                  role="menuitem"
+                  className={`nav-dropdown-item ${isCurrent("/top-rated") ? "active" : ""}`}
+                  onClick={() => setIsDiscoverOpen(false)}
+                >
+                  <StarIcon size={16} fill="currentColor" />
+                  <span>Top Rated</span>
+                </Link>
+              </div>
+            )}
+          </div>
           <Link
             to="/library"
             className={`nav-link ${isCurrent("/library") ? "active" : ""}`}
@@ -359,6 +435,22 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
             >
               <FlameIcon size={18} fill="currentColor" />
               Popular
+            </Link>
+            <Link
+              to="/upcoming"
+              className={`nav-link ${isCurrent("/upcoming") ? "active" : ""}`}
+              onClick={closeMenu}
+            >
+              <CalendarIcon size={18} />
+              Upcoming
+            </Link>
+            <Link
+              to="/top-rated"
+              className={`nav-link ${isCurrent("/top-rated") ? "active" : ""}`}
+              onClick={closeMenu}
+            >
+              <StarIcon size={18} fill="currentColor" />
+              Top Rated
             </Link>
             <Link
               to="/library"

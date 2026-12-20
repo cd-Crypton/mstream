@@ -375,10 +375,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 48px 0 60px;
+  padding: 0 16px;
   color: var(--text-secondary);
   font-size: 0.95rem;
+}
+
+.pagination button.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-hover);
+  color: #ffffff;
+  box-shadow: 0 4px 15px var(--brand-glow);
 }
 
 .pagination button {
@@ -1222,14 +1231,16 @@
   }
 
   .pagination {
-    gap: 8px;
+    gap: 6px;
     margin: 28px 0 40px;
+    padding: 0 10px;
   }
 
   .pagination button {
-    padding: 10px 14px;
-    font-size: 0.82rem;
-    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    min-width: 38px;
+    min-height: 38px;
   }
 
   .pagination span {

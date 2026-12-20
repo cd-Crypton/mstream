@@ -1,4 +1,4 @@
-import { useTMDB } from "../hooks/useTMDB";
+import { POSTER_URL } from "../hooks/useTMDB";
 import { useLibrary } from "../context/LibraryContext";
 import {
   StarIcon,
@@ -8,8 +8,7 @@ import {
   BookmarkCheckIcon,
 } from "./Icons";
 
-const MovieCard = ({ item, onClick }) => {
-  const { POSTER_URL } = useTMDB();
+const MovieCard = ({ item, onClick, rank, badgeText }) => {
   const { isInLibrary, toggleLibrary } = useLibrary();
 
   const title = item.title || item.name;
@@ -54,6 +53,14 @@ const MovieCard = ({ item, onClick }) => {
             <span>{title}</span>
           </div>
         )}
+
+        {rank !== undefined && (
+          <span className="card-rank-badge" aria-label={`Rank ${rank}`}>
+            #{rank}
+          </span>
+        )}
+
+        {badgeText && <span className="card-date-badge">{badgeText}</span>}
 
         <button
           type="button"
