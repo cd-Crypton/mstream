@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import MovieRow from "../components/MovieRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import {
   CloseIcon,
   ChevronLeftIcon,
@@ -10,6 +11,15 @@ import {
 } from "../components/Icons";
 
 const TVShows = () => {
+  useSEO({
+    title: "Watch Free TV Series & Anime Online — TV Series Stream | MStream",
+    description:
+      "Stream free TV series, airing today episodes, on-the-air dramas, and trending anime online in HD on MStream. Fast TV series stream with no account required.",
+    keywords:
+      "free TV series, TV series stream, watch free TV shows online, anime streaming, free streaming movie websites, MStream TV shows",
+    canonicalPath: "/tv-shows",
+  });
+
   const [tvShows, setTvShows] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

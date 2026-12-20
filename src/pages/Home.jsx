@@ -3,6 +3,7 @@ import BannerSlider from "../components/BannerSlider";
 import CarouselRow from "../components/CarouselRow";
 import Modal from "../components/Modal";
 import { useTMDB } from "../hooks/useTMDB";
+import { useSEO } from "../hooks/useSEO";
 import "./Home.css";
 
 const formatShortDate = (dateStr) => {
@@ -16,6 +17,14 @@ const formatShortDate = (dateStr) => {
 };
 
 const Home = () => {
+  useSEO({
+    title:
+      "MStream — Free Streaming Movie & TV Series Website | Watch Online Free",
+    description:
+      "MStream is a fast free streaming movie website for watching free movies, free TV series, and anime online in HD. Instant movie stream and TV series stream with no signup required.",
+    canonicalPath: "/",
+  });
+
   const [nowPlayingMovies, setNowPlayingMovies] = useState([]);
 
   // Trending Hub state (category x timeWindow)
